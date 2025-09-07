@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure Password Generator & Strength Tester">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <title>Password Tool</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RN1BG8V3NJ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-RN1BG8V3NJ');
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Password Tool</h2>
+        <div class="tabs">
+            <div class="tab active" data-tab="generate">Generate</div>
+            <div class="tab" data-tab="check">Test Strength</div>
+        </div>
+
+        <div id="generate" class="tab-content active">
+            <div class="output">
+                <span id="generatedPassword">Your password will appear here</span>
+                <button onclick="copyGenerated()">Copy</button>
+            </div>
+
+            <div class="controls">
+                <label for="length">Length: <span id="lengthValue">12</span></label>
+                <input type="range" id="length" min="6" max="32" value="12">
+            </div>
+
+            <div class="checkboxes">
+                <label><input type="checkbox" id="includeUpper" checked> Uppercase</label>
+                <label><input type="checkbox" id="includeNumbers" checked> Numbers</label>
+                <label><input type="checkbox" id="includeSymbols" checked> Symbols</label>
+                <label><input type="checkbox" id="excludeSimilar"> Exclude Similar</label>
+            </div>
+
+            <button class="generate" onclick="generatePassword()">Generate</button>
+            <div class="strength" id="generatedStrength">Strength: -
+                <div class="bar" id="strengthBar"></div>
+            </div>
+            <div class="msg" id="copyMsg"></div>
+        </div>
+
+        <div id="check" class="tab-content">
+            <div class="controls">
+                <label for="testInput">Enter Password:</label>
+                <input type="password" id="testInput" placeholder="Type your password">
+                <div class="show-toggle" onclick="toggleVisibility()">Show/Hide</div>
+            </div>
+
+            <div class="strength" id="testStrength">Strength: -
+                <div class="bar" id="checkStrengthBar"></div>
+            </div>
+        </div>
+
+        <footer>
+            <a href="https://github.com/yourusername/password-tool" target="_blank" rel="noopener">View Source on
+                GitHub</a>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
